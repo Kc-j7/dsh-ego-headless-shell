@@ -11,16 +11,17 @@
 ## 安装（DSH 桌面版）
 
 ```bash
-# 1. 准备二进制（也可由插件在 DSH 启动时自动做）
-node bin/sync.mjs
-
-# 2. 让 ego-browser 指向它（会备份并修改当前 profile 的 cordis.patch.yml）
-node bin/link.mjs
-
-# 3. 重启 DSH Desktop
+git clone https://github.com/Kc-j7/dsh-ego-headless-shell.git
+cd dsh-ego-headless-shell
+sh install.sh          # 对齐版本 + 写入 chromePath（幂等、带备份）
 ```
 
-把插件装进 profile：在「插件」页添加本地目录（或让 DSH 助手执行 `plugin_manager install_bundle`，target 指向本仓库目录）。
+然后：
+
+1. 重启 DSH Desktop；
+2. 在「插件」页把该目录添加为本地插件（或让 DSH 助手执行 `plugin_manager install_bundle`，target 指向该目录）——这样每次 DSH 启动都会自动做版本同步。
+
+也可以只下载 ZIP（仓库页 Code → Download ZIP），解压后同样跑 `sh install.sh`。
 
 装好后的行为：
 
