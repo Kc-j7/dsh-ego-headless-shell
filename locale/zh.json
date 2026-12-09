@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Agent 浏览器的无头 Chrome",
+    "description": "让 agent 浏览器使用与 Chrome 版本同步的 chrome-headless-shell，macOS 上不再出现 Dock 图标。",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,4 @@
+- insert:
+    - id: ego-headless-shell-sync
+      name: dsh-ego-headless-shell
+      config: {}

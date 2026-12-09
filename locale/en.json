@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Headless Chrome for agent browser",
+    "description": "Keeps a Chrome-version-matched chrome-headless-shell so the agent browser runs with no macOS Dock icon.",
+    "detail": "docs/DETAIL.md"
+  }
+}

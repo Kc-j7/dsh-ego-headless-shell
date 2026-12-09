@@ -1,0 +1,42 @@
+{
+  "name": "dsh-ego-headless-shell",
+  "version": "0.1.0",
+  "description": "Keeps a Chrome-version-matched chrome-headless-shell for the DSH agent browser, so it runs with no macOS Dock icon.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "dsh-ego-headless-shell": "./bin/sync.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "bin",
+    "lib",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "chrome-headless-shell",
+    "ego-browser",
+    "macos",
+    "dock"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
