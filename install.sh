@@ -11,13 +11,12 @@ cd "$(dirname "$0")"
 
 NODE="${NODE:-node}"
 if ! command -v "$NODE" >/dev/null 2>&1; then
-  echo "node not found — install Node.js 22+ first." >&2
+  echo "node not found — install Node.js 24.9+ first." >&2
   exit 1
 fi
 
-MAJOR="$("$NODE" -p 'process.versions.node.split(".")[0]')"
-if [ "$MAJOR" -lt 22 ]; then
-  echo "Node.js >= 22 required (found $("$NODE" -v))." >&2
+if ! "$NODE" -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major > 24 || (major === 24 && minor >= 9) ? 0 : 1)'; then
+  echo "Node.js >= 24.9 required (found $("$NODE" -v))." >&2
   exit 1
 fi
 

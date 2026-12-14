@@ -12,30 +12,43 @@
  * when the versions disagree.
  */
 import { spawn } from 'node:child_process';
+import { closeSync, mkdirSync, openSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { dshHome } from './lib/chromium.mjs';
 
 export const name = 'ego-headless-shell-sync';
 
 export function apply(ctx) {
   const script = fileURLToPath(new URL('./bin/sync.mjs', import.meta.url));
+  const logPath = join(dshHome(), 'logs', 'ego-headless-shell-sync.log');
 
   ctx.effect(() => {
     let child;
+    let logFd;
     try {
+      mkdirSync(dirname(logPath), { recursive: true });
+      logFd = openSync(logPath, 'a');
       child = spawn(process.execPath, [script, '--quiet'], {
         detached: true,
-        stdio: 'ignore',
+        stdio: ['ignore', logFd, logFd],
         windowsHide: true,
+      });
+      child.on('error', (err) => {
+        ctx.logger?.('ego-headless-shell')?.warn?.(`sync could not start: ${err.message}`);
       });
       child.unref();
     } catch (err) {
       ctx.logger?.('ego-headless-shell')?.warn?.(`sync could not start: ${err.message}`);
-      return () => {};
+    } finally {
+      if (logFd !== undefined) {
+        try { closeSync(logFd); } catch { /* already closed */ }
+      }
     }
     return () => {
-      try { child.kill(); } catch { /* already gone */ }
+      try { child?.kill(); } catch { /* already gone */ }
     };
   });
 
-  ctx.logger?.('ego-headless-shell')?.info?.('version sync running in the background');
+  ctx.logger?.('ego-headless-shell')?.info?.(`version sync running in the background (log: ${logPath})`);
 }
